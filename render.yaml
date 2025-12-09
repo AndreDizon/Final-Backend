@@ -1,0 +1,15 @@
+# render.yaml (Save this file next to your manage.py)
+services:
+  - type: web
+    name: your-project-name # Change this to a unique name
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn core.wsgi:application" # core is the name of your main settings folder
+    # 💡 IMPORTANT: Connect to your database
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: your_database_name # Choose a name for your Render DB
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
